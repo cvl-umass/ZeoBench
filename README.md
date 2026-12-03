@@ -1,5 +1,23 @@
 # ZeoBench: A Benchmark for Self-Supervised Learning on 3D Zeolite Representations
-[site](https://cvl-umass.github.io/ZeoBench/) [arxiv](https://arxiv.org/abs/2611.09880) [data](https://github.com/cvl-umass/ZeoBench/blob/main/docs/ZEOLITE_DATA_PREPROCESSING.md)
+
+**To appear at NeurIPS 2026, Datasets and Benchmarks Track.**
+
+[Project page](https://cvl-umass.github.io/ZeoBench/) · [arXiv](https://arxiv.org/abs/2611.09880) · [Pretrained checkpoints](https://huggingface.co/aaronsun1030/zeobench/tree/main/pretrained_best_sigma_v1) · [Feature extraction notebook](notebooks/embedding_demo.ipynb) · [Data preprocessing](https://github.com/cvl-umass/ZeoBench/blob/main/docs/ZEOLITE_DATA_PREPROCESSING.md)
+
+![ZeoBench teaser: zeolite structures, self-supervised pretraining, and downstream adsorption tasks](assets/fig1.png)
+
+## Citation
+
+```bibtex
+@article{sun2026zeobench,
+  title={ZeoBench: A Benchmark for Self-Supervised Learning on 3D Zeolite Representations},
+  author={Sun, Aaron and Liu, Yachan and Yang, Ping and Bai, Peng and Maji, Subhransu},
+  journal={arXiv preprint arXiv:2611.09880},
+  year={2026}
+}
+```
+
+The four validation-selected self-supervised pretraining checkpoints (BYOL, DINO, MoCo v2+, and SimCLR) are available in the [Hugging Face model repository](https://huggingface.co/aaronsun1030/zeobench/tree/main/pretrained_best_sigma_v1). The folder includes a model manifest, SHA-256 checksums, and release notes. These are pretrained encoders, not downstream fine-tuned property predictors; see the [feature extraction notebook](notebooks/embedding_demo.ipynb) for an example.
 
 Built on the [solo-learn](https://github.com/vturrisi/solo-learn) framework and codebase.
 The environment information is provided in `requirements.txt` and the python version used was python 3.10.20.

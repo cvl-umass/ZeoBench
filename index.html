@@ -175,6 +175,47 @@ BODY {
     text-align: justify;
     max-width:750px
   }
+
+  .paper-status {
+    margin: 4px auto 16px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .results-table {
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-size: 16px;
+  }
+
+  .results-table th,
+  .results-table td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .results-table th {
+    background-color: #f3f6f8;
+  }
+
+  .result-note,
+  .checkpoint-note {
+    font-size: 14px;
+    max-width: 700px;
+    margin: 8px auto;
+  }
+
+  .citation-block {
+    font-size: 14px;
+    text-align: left;
+    max-width: 700px;
+    overflow-x: auto;
+    background-color: #f7f7f7;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 14px;
+  }
 </style>
 
 <body>
@@ -232,6 +273,7 @@ BODY {
       
     </div>
   
+  <p class="paper-status">To appear at NeurIPS 2026, Datasets and Benchmarks Track</p>
 
   <!-- Second row --->
 
@@ -250,6 +292,12 @@ BODY {
         </td>
         <td style="font-size:20px;margin:20px;font-family:monospace">
           <a style="margin:2px" href="https://github.com/cvl-umass/ZeoBench/blob/main/docs/ZEOLITE_DATA_PREPROCESSING.md">[Data]</a>
+        </td>
+        <td style="font-size:20px;margin:20px;font-family:monospace">
+          <a style="margin:2px" href="https://huggingface.co/aaronsun1030/zeobench/tree/main/pretrained_best_sigma_v1">[Checkpoints]</a>
+        </td>
+        <td style="font-size:20px;margin:20px;font-family:monospace">
+          <a style="margin:2px" href="https://github.com/cvl-umass/ZeoBench/blob/main/notebooks/embedding_demo.ipynb">[Demo]</a>
         </td>
       </tr>
     </table>
@@ -276,16 +324,43 @@ BODY {
 </p>
 </div>
 
-<!-- <h2>Citation</h2>
-<pre style="font-size:14px; text-align: left;max-width:700px;overflow-x: scroll;background-color:beige;border-color: rgb(192, 192, 192);border-width: 2px;border-radius: 10px;border-style:solid;">
-<code>
-@article{sun2025not,
-  title={Not All Birds Look The Same: Identity-Preserving Generation For Birds},
-  author={Sun, Aaron and Saha, Oindrila and Maji, Subhransu},
-  journal={arXiv preprint arXiv:2512.04485},
-  year={2025}
-}
-</code> -->
+<h2>Self-supervised pretraining improves full-data fine-tuning</h2>
+<p style="font-size:16px; max-width:700px; margin: 0 auto 14px;">
+  On C18 adsorption prediction with the full 70k-example training set, all four SSL-pretrained models achieve a lower test MSE after fine-tuning than the ZeoNet model trained from scratch.
+</p>
+<div style="overflow-x:auto; max-width:700px; margin:auto;">
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Initialization</th>
+        <th>Test MSE &darr;</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ZeoNet</td><td>From scratch</td><td>3.7 &plusmn; 0.2</td></tr>
+      <tr><td>BYOL</td><td>SSL-pretrained</td><td>3.6 &plusmn; 0.2</td></tr>
+      <tr><td>DINO</td><td>SSL-pretrained</td><td>3.2 &plusmn; 0.2</td></tr>
+      <tr><td>MoCo</td><td>SSL-pretrained</td><td>3.1 &plusmn; 0.2</td></tr>
+      <tr><td>SimCLR</td><td>SSL-pretrained</td><td>3.3 &plusmn; 0.2</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="result-note">
+  Test MSE of log(k<sub>H</sub>), lower is better. Values are excerpted from Figure 3 of the paper; the paper reports bootstrapped error bars.
+</p>
+
+<p class="checkpoint-note">
+  <strong>SSL pretraining checkpoints:</strong> The four validation-selected 3D ResNet-18 checkpoints (BYOL, DINO, MoCo v2+, and SimCLR) are available from the <a href="https://huggingface.co/aaronsun1030/zeobench/tree/main/pretrained_best_sigma_v1">Hugging Face model repository</a>. These are pretrained encoders, not downstream fine-tuned predictors. See the <a href="https://github.com/cvl-umass/ZeoBench/blob/main/notebooks/embedding_demo.ipynb">feature extraction demo</a> for an example.
+</p>
+
+<h2>Citation</h2>
+<pre class="citation-block"><code>@article{sun2026zeobench,
+  title={ZeoBench: A Benchmark for Self-Supervised Learning on 3D Zeolite Representations},
+  author={Sun, Aaron and Liu, Yachan and Yang, Ping and Bai, Peng and Maji, Subhransu},
+  journal={arXiv preprint arXiv:2611.09880},
+  year={2026}
+}</code>
 </pre>
 
 
