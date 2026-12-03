@@ -6,21 +6,12 @@
 
 ![ZeoBench teaser: zeolite structures, self-supervised pretraining, and downstream adsorption tasks](assets/fig1.png)
 
-## Citation
-
-```bibtex
-@article{sun2026zeobench,
-  title={ZeoBench: A Benchmark for Self-Supervised Learning on 3D Zeolite Representations},
-  author={Sun, Aaron and Liu, Yachan and Yang, Ping and Bai, Peng and Maji, Subhransu},
-  journal={arXiv preprint arXiv:2611.09880},
-  year={2026}
-}
-```
-
-The four validation-selected self-supervised pretraining checkpoints (BYOL, DINO, MoCo v2+, and SimCLR) are available in the [Hugging Face model repository](https://huggingface.co/aaronsun1030/zeobench/tree/main/pretrained_best_sigma_v1). The folder includes a model manifest, SHA-256 checksums, and release notes. These are pretrained encoders, not downstream fine-tuned property predictors; see the [feature extraction notebook](notebooks/embedding_demo.ipynb) for an example.
-
 Built on the [solo-learn](https://github.com/vturrisi/solo-learn) framework and codebase.
 The environment information is provided in `requirements.txt` and the python version used was python 3.10.20.
+
+## Using the Pretrained Checkpoints
+The four validation-selected self-supervised pretraining checkpoints (BYOL, DINO, MoCo v2+, and SimCLR) are available in the [Hugging Face model repository](https://huggingface.co/aaronsun1030/zeobench/tree/main/pretrained_best_sigma_v1). The folder includes a model manifest, SHA-256 checksums, and release notes. These are pretrained encoders, not downstream fine-tuned property predictors; see the [feature extraction notebook](notebooks/embedding_demo.ipynb) for an example.
+
 ## Preparing the Zeolite Dataset
 
 This repository uses distance grids stored as `distance-grids-h5/{IZASC,PCOD}/<ID>.h5py`. The download and preprocessing workflow, including Zeo++ setup and generation at 0.15 Å grid resolution, is described in [the Zeolite data preprocessing guide](docs/ZEOLITE_DATA_PREPROCESSING.md). The guide also explains how to compare a small CPU Slurm sample with an existing processed dataset. It supports selected structures and deterministic shards, so the full dataset need not be regenerated for a small run.
@@ -211,3 +202,14 @@ For each model processed, the script will generate two new files within the mode
 - test_bootstrap_metrics.json: A summary file containing the Bootstrapped Mean, Median, Standard Deviation, and the 95% CI Lower/Upper bounds (using 1,000 resamples).
 
 These JSON files can then be easily crawled by a visualization notebook to plot the final scaling curves.
+
+### Citation
+
+```bibtex
+@article{sun2026zeobench,
+  title={ZeoBench: A Benchmark for Self-Supervised Learning on 3D Zeolite Representations},
+  author={Sun, Aaron and Liu, Yachan and Yang, Ping and Bai, Peng and Maji, Subhransu},
+  journal={arXiv preprint arXiv:2611.09880},
+  year={2026}
+}
+```
